@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Webmail Unicaen — assistance de connexion",
+  "version": "1.1.1",
+  "description": "Remplit automatiquement la connexion CAS et le code de la grille 8×8 de l'université de Caen Normandie. Usage strictement personnel.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "webmail-unicaen@thibo.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.unicaen.fr/*",
+    "http://127.0.0.1:8199/*"
+  ],
+  "background": {
+    "scripts": [
+      "lib/api-shim.js",
+      "secure/secure-store.js",
+      "background/decisions.js",
+      "background/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.unicaen.fr/*",
+        "http://127.0.0.1:8199/*"
+      ],
+      "js": [
+        "lib/api-shim.js",
+        "lib/grid-parser.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Webmail Unicaen",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "96": "icons/icon-96.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "96": "icons/icon-96.svg"
+  }
+}

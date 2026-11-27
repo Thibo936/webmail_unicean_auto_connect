@@ -1,0 +1,118 @@
+/* Popup de l'extension Webmail Unicaen. Palette de l'app Android. */
+:root {
+  --bleu: #1D4ED8;
+  --vert: #15803D;
+  --orange: #B45309;
+  --rouge: #B91C1C;
+  --encre: #0F172A;
+  --gris: #475569;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.45 system-ui, sans-serif;
+  color: var(--encre);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: var(--gris);
+}
+
+.badge.vert   { background: #DCFCE7; color: var(--vert); }
+.badge.orange { background: #FEF3C7; color: var(--orange); }
+.badge.rouge  { background: #FEE2E2; color: var(--rouge); }
+
+section {
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--gris);
+  margin: 8px 0 2px;
+}
+
+input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  font: inherit;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #F1F5F9;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+button.principal {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: #fff;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button.secondaire {
+  width: 100%;
+  margin-top: 10px;
+}
+
+button.danger { background: #fff; border-color: var(--rouge); color: var(--rouge); width: 100%; margin-top: 10px; }
+
+button:hover { filter: brightness(0.96); }
+
+/* Mini-grille 8x8 : codes de démonstration visibles uniquement si déverrouillé */
+#mini-grille {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font: 9px/1.2 monospace;
+}
+
+#mini-grille td, #mini-grille th {
+  border: 1px solid #E2E8F0;
+  padding: 2px 1px;
+  text-align: center;
+  color: var(--encre);
+}
+
+#mini-grille th { color: var(--gris); font-weight: 600; }
+
+.statut {
+  font-size: 12px;
+  color: var(--gris);
+  min-height: 16px;
+}
+
+.statut.erreur  { color: var(--rouge); }
+.statut.alerte  { color: var(--orange); }
+.statut.ok      { color: var(--vert); }
+
+footer { display: flex; gap: 8px; margin-top: 10px; }
+footer button { flex: 1; }

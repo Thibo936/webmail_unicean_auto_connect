@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Webmail Unicaen</string>
+    <string name="settings">Réglages</string>
+
+    <string name="status_loading">Chargement…</string>
+    <string name="status_logging_in">Connexion en cours…</string>
+    <string name="status_logging_in2">Identifiants envoyés…</string>
+    <string name="status_connected">Connecté — messagerie ouverte</string>
+    <string name="status_no_credentials">Identifiants absents : ouvrez « Réglages » pour les saisir</string>
+    <string name="status_bad_credentials">Connexion refusée — vérifiez vos identifiants dans « Réglages »</string>
+    <string name="status_logged_out">Session fermée (identifiants effacés)</string>
+    <string name="status_code_found">Code demandé : case %1$s → %2$s</string>
+    <string name="status_code_unknown_cell">Case demandée non détectée — touchez la bonne case ci-dessous</string>
+    <string name="status_text_read">Texte lu : « %1$s »</string>
+    <string name="status_code_refused">Le code de la case %1$s a été refusé ou la page a été renvoyée. Choisissez la bonne case ci-dessous, sans retenter en boucle (plusieurs codes erronés peuvent bloquer le compte).</string>
+    <string name="status_cell_missing">Case %1$s absente de la grille</string>
+    <string name="status_code_failed">Champ de code introuvable sur la page</string>
+    <string name="status_code_submit_failed">Aucun bouton de validation trouvé</string>
+    <string name="status_code_manual">Code de la case %1$s : saisie manuelle</string>
+
+    <string name="grid_title">Grille de codes</string>
+    <string name="action_close">Fermer</string>
+    <string name="menu_reload">Recharger</string>
+    <string name="menu_grid">Voir la grille</string>
+    <string name="menu_logout">Se déconnecter</string>
+
+    <string name="section_account">Compte</string>
+    <string name="label_username">Identifiant</string>
+    <string name="label_password">Mot de passe</string>
+    <string name="label_desktop">Vue large (bureau)</string>
+    <string name="label_desktop_desc">Utilise le rendu ordinateur du webmail et de l\'authentification.</string>
+
+    <string name="section_grid">Grille de codes</string>
+    <string name="grid_hint">Lignes A–H, colonnes 1–8. Aucune grille n\'est embarquée dans l\'app : importez la vôtre (PDF ou texte collé) au premier lancement. Les codes sont stockés chiffrés sur le téléphone.</string>
+    <string name="btn_paste_grid">Coller une grille</string>
+    <string name="btn_pdf_grid">Importer le PDF de la grille</string>
+    <string name="btn_wipe">Tout effacer</string>
+
+    <string name="paste_title">Coller une grille de codes</string>
+    <string name="paste_hint">Colle ici le contenu de la grille (PDF, mail, tableur)…\n\nExemple (codes fictifs) :\nA 000001 000002 000003 000004 000005 000006 000007 000008\nB 000009 …</string>
+    <string name="action_import">Importer</string>
+    <string name="paste_result">Import terminé</string>
+    <string name="paste_ok">%1$d case(s) importée(s).</string>
+    <string name="paste_partial">%1$d case(s) importée(s), mais des problèmes ont été détectés :</string>
+    <string name="paste_failed">Import impossible</string>
+    <string name="pdf_failed">Lecture du PDF impossible</string>
+    <string name="pdf_error">Le PDF n\'a pas pu être lu (fichier corrompu, protégé, ou scanné en image) ou il ne contient aucune grille de codes.</string>
+
+    <string name="wipe_title">Tout effacer ?</string>
+    <string name="wipe_message">Identifiant, mot de passe et grille de codes seront supprimés du téléphone.</string>
+    <string name="wipe_confirm">Effacer</string>
+    <string name="wipe_done">Données effacées</string>
+</resources>

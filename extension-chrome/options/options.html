@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Webmail Unicaen — Réglages</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Webmail Unicaen — Réglages</h1>
+
+    <!-- ================= Coffre chiffré ================= -->
+    <section id="section-coffre" class="carte">
+      <h2>Coffre chiffré</h2>
+      <p id="etat-coffre" class="statut">…</p>
+
+      <div id="bloc-creation" hidden>
+        <p>Choisissez un <b>code PIN à 4 chiffres</b>. Il dérive la clé de
+           chiffrement (PBKDF2 + AES-GCM) et n'est <b>jamais enregistré</b> :
+           à la fermeture du navigateur, il faudra le ressaisir pour
+           déverrouiller.</p>
+        <label for="pin-nouvelle">Code PIN (4 chiffres)</label>
+        <input type="password" id="pin-nouvelle" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" autocomplete="off">
+        <label for="pin-confirm">Confirmation</label>
+        <input type="password" id="pin-confirm" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" autocomplete="off">
+        <button id="btn-initialiser" class="principal">Créer le coffre</button>
+      </div>
+
+      <div id="bloc-verrou" hidden>
+        <label for="pin">Code PIN</label>
+        <input type="password" id="pin" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" autocomplete="off">
+        <button id="btn-deverrouiller" class="principal">Déverrouiller</button>
+      </div>
+
+      <div id="bloc-deverrouille" hidden>
+        <button id="btn-verrouiller" class="secondaire">Verrouiller maintenant</button>
+      </div>
+
+      <details id="bloc-changer-pin">
+        <summary>Changer le code PIN</summary>
+        <label for="pin-actuelle">Code PIN actuel</label>
+        <input type="password" id="pin-actuelle" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" autocomplete="off">
+        <label for="pin-nouvelle-changement">Nouveau code PIN (4 chiffres)</label>
+        <input type="password" id="pin-nouvelle-changement" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" autocomplete="off">
+        <label for="pin-confirm-changement">Confirmation du nouveau code</label>
+        <input type="password" id="pin-confirm-changement" inputmode="numeric" pattern="[0-9]*"
+               maxlength="4" autocomplete="off">
+        <button id="btn-changer-pin" class="secondaire">Changer le code PIN</button>
+      </details>
+
+      <details>
+        <summary>Effacer toutes les données</summary>
+        <p>Supprime le coffre, les identifiants et la grille enregistrés dans
+           cette extension (équivalent de « Se déconnecter » de l'app).</p>
+        <button id="btn-effacer" class="danger">Effacer identifiants et grille</button>
+      </details>
+    </section>
+
+    <!-- ================= Identifiants ================= -->
+    <section id="section-identifiants" class="carte" hidden>
+      <h2>Identifiants CAS</h2>
+      <label for="username">Identifiant</label>
+      <input type="text" id="username" autocomplete="off">
+      <label for="password">Mot de passe</label>
+      <input type="password" id="password" autocomplete="new-password">
+      <button id="btn-identifiants" class="principal">Enregistrer les identifiants</button>
+    </section>
+
+    <!-- ================= Grille de codes ================= -->
+    <section id="section-grille" class="carte" hidden>
+      <h2>Grille de codes 8×8</h2>
+
+      <details open>
+        <summary>Importer</summary>
+        <p>Collez le texte de la grille (mail, tableur, PDF ouvert dans
+           Firefox <kbd>Ctrl</kbd>+<kbd>A</kbd> <kbd>Ctrl</kbd>+<kbd>C</kbd>)
+           ou importez directement le PDF officiel.</p>
+        <textarea id="texte-grille" rows="4" placeholder="A 000001 000002 000003 ...\nB 000011 000012 ..."></textarea>
+        <div class="rangee">
+          <button id="btn-analyser" class="secondaire">Analyser le texte collé</button>
+          <label class="bouton-fichier secondaire">
+            Importer le PDF de la grille
+            <input type="file" id="fichier-pdf" accept="application/pdf" hidden>
+          </label>
+        </div>
+        <p id="resultat-analyse" class="statut"></p>
+      </details>
+
+      <table id="editeur-grille" aria-label="Éditeur de la grille"></table>
+      <button id="btn-grille" class="principal">Enregistrer la grille</button>
+    </section>
+
+    <p id="message" class="statut" role="status"></p>
+  </main>
+
+  <script src="../lib/api-shim.js"></script>
+  <script src="../lib/grid-parser.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

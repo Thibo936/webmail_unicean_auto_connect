@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Webmail Unicaen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Webmail Unicaen</h1>
+    <span id="etat" class="badge">…</span>
+  </header>
+
+  <section id="zone-initialiser" hidden>
+    <p>Première utilisation : choisissez un <b>code PIN à 4 chiffres</b>. Il
+       chiffre identifiant, mot de passe et grille — il n'est jamais enregistré.</p>
+    <label for="pin-nouvelle">Code PIN (4 chiffres)</label>
+    <input type="password" id="pin-nouvelle" inputmode="numeric" pattern="[0-9]*"
+           maxlength="4" autocomplete="off">
+    <label for="pin-confirm">Confirmation</label>
+    <input type="password" id="pin-confirm" inputmode="numeric" pattern="[0-9]*"
+           maxlength="4" autocomplete="off">
+    <button id="btn-initialiser" class="principal">Créer le coffre</button>
+  </section>
+
+  <section id="zone-verrouillage" hidden>
+    <p>Le coffre s'est verrouillé (redémarrage du navigateur). Saisissez le
+       code PIN pour débloquer la session :</p>
+    <label for="pin">Code PIN</label>
+    <input type="password" id="pin" inputmode="numeric" pattern="[0-9]*"
+           maxlength="4" autocomplete="off">
+    <button id="btn-deverrouiller" class="principal">Déverrouiller</button>
+  </section>
+
+  <section id="zone-herite" hidden>
+    <p>Ce coffre a été créé avec une <b>ancienne version</b> (phrase maître).
+       Il n'est pas convertible : effacez-le, puis recréez-le avec votre code
+       PIN. Les identifiants et la grille seront à ressaisir.</p>
+    <button id="btn-effacer-herite" class="danger">Effacer et recommencer</button>
+  </section>
+
+  <section id="zone-ok" hidden>
+    <p>Identifiant : <b id="identifiant">—</b></p>
+    <p>Grille de codes : <b id="grille-info">—</b></p>
+    <table id="mini-grille" aria-label="Grille de codes"></table>
+    <button id="btn-verrouiller" class="secondaire">Verrouiller maintenant</button>
+  </section>
+
+  <p id="statut-onglet" class="statut"></p>
+
+  <p id="message" class="statut" role="status"></p>
+
+  <footer>
+    <button id="btn-reglages">Réglages</button>
+    <button id="btn-recharger">Recharger la page</button>
+  </footer>
+
+  <script src="../lib/api-shim.js"></script>
+  <script src="../lib/grid-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

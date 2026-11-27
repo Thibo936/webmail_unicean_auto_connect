@@ -1,0 +1,120 @@
+/* Réglages de l'extension — palette de l'app Android. */
+:root {
+  --bleu: #1D4ED8;
+  --vert: #15803D;
+  --orange: #B45309;
+  --rouge: #B91C1C;
+  --encre: #0F172A;
+  --gris: #475569;
+  --bord: #CBD5E1;
+}
+
+body {
+  margin: 0;
+  background: #F8FAFC;
+  color: var(--encre);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 { font-size: 20px; margin: 0 0 16px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+
+.carte {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--gris);
+  margin: 10px 0 3px;
+}
+
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea { font: 13px/1.4 monospace; resize: vertical; }
+
+button {
+  font: inherit;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  padding: 7px 12px;
+  background: #F1F5F9;
+  color: var(--encre);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button.principal { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+button.danger    { background: #fff; border-color: var(--rouge); color: var(--rouge); }
+.bouton-fichier  { display: inline-block; }
+
+kbd {
+  background: #EEF2FF;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+.statut { font-size: 13px; color: var(--gris); min-height: 18px; }
+.statut.erreur { color: var(--rouge); }
+.statut.alerte { color: var(--orange); }
+.statut.ok     { color: var(--vert); }
+
+/* Éditeur 8x8 */
+#editeur-grille {
+  border-collapse: collapse;
+  width: 100%;
+  font: 11px/1.2 monospace;
+  margin-top: 12px;
+}
+
+#editeur-grille th, #editeur-grille td {
+  border: 1px solid #E2E8F0;
+  padding: 0;
+  text-align: center;
+}
+
+#editeur-grille th {
+  background: #F1F5F9;
+  color: var(--gris);
+  font-weight: 600;
+  padding: 4px 2px;
+}
+
+#editeur-grille th.lettre { width: 22px; }
+#editeur-grille td input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  padding: 5px 2px;
+  font: 11px/1.2 monospace;
+  text-align: center;
+  color: var(--encre);
+  background: transparent;
+}
+
+#editeur-grille td input:focus { background: #EFF6FF; outline: 1px solid var(--bleu); }
+
+.rangee { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+details { margin-top: 10px; border-top: 1px solid #EEF2F7; padding-top: 10px; }
+details[open] { padding-bottom: 4px; }
+summary { cursor: pointer; color: var(--gris); font-weight: 600; }
